@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Vikram Adhithan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Print + Screen Shared ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --violet: #7c3aed;
+      --cyan: #06b6d4;
+      --dark: #0f0f1a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    a { color: var(--violet); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Top Action Bar (screen only) ─────────────────────── */
+    .action-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      z-index: 100;
+      gap: 16px;
+    }
+
+    .action-bar-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .action-bar-brand span { color: #a855f7; }
+
+    .action-bar-btns { display: flex; gap: 12px; align-items: center; }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+    }
+
+    .btn-download:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(124,58,237,0.5); }
+
+    .btn-back {
+      background: rgba(255,255,255,0.08);
+      color: #94a3b8;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-back:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+    /* ── Resume Container ──────────────────────────────────── */
+    .resume-wrap {
+      max-width: 860px;
+      margin: 80px auto 60px;
+      padding: 0 20px;
+    }
+
+    .resume-paper {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+
+    /* ── Header Band ───────────────────────────────────────── */
+    .resume-header {
+      background: linear-gradient(135deg, #0f0f1a 0%, #1e1040 60%, #0c1a2e 100%);
+      padding: 48px 52px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resume-header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(124,58,237,0.3), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .resume-header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 30%;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(6,182,212,0.2), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .header-content { position: relative; z-index: 1; }
+
+    .resume-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .resume-title {
+      font-size: 0.95rem;
+      color: #a855f7;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .resume-tagline {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 28px;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
+    .header-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hc-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .hc-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: #a855f7;
+      flex-shrink: 0;
+    }
+
+    /* ── Body ──────────────────────────────────────────────── */
+    .resume-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #f1f5f9;
+      padding: 36px 28px;
+      border-right: 1px solid var(--border);
+    }
+
+    .sb-section { margin-bottom: 32px; }
+    .sb-section:last-child { margin-bottom: 0; }
+
+    .sb-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(124,58,237,0.2);
+    }
+
+    .sb-skill-item {
+      margin-bottom: 12px;
+    }
+
+    .sb-skill-name {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .sb-skill-pct { color: var(--violet); font-size: 0.72rem; }
+
+    .sb-bar {
+      height: 4px;
+      background: rgba(124,58,237,0.12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .sb-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      border-radius: 2px;
+    }
+
+    .sb-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 100px;
+      color: var(--violet);
+      margin: 3px 3px 0 0;
+      font-weight: 500;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cert-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .cert-name {
+      font-size: 0.78rem;
+      color: var(--text);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .main-content { padding: 36px 40px; }
+
+    .mc-section { margin-bottom: 32px; }
+    .mc-section:last-child { margin-bottom: 0; }
+
+    .mc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mc-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(124,58,237,0.3), transparent);
+    }
+
+    .summary-text {
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.8;
+    }
+
+    /* Education */
+    .edu-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .edu-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+
+    .edu-school {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .edu-date {
+      font-size: 0.75rem;
+      color: var(--violet);
+      background: rgba(124,58,237,0.08);
+      padding: 2px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .edu-degree { font-size: 0.82rem; color: var(--muted); }
+
+    /* Skills grid in main */
+    .skills-grid-mc {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .skill-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .skill-pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      flex-shrink: 0;
+    }
+
+    /* Dev Goals Section */
+    .dev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dev-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .dev-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 0.6rem;
+    }
+
+    /* ── Footer Band ───────────────────────────────────────── */
+    .resume-footer {
+      background: linear-gradient(135deg, #0f0f1a, #1e1040);
+      padding: 20px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rf-text { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+    .rf-badge {
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      background: rgba(124,58,237,0.2);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 100px;
+      color: #a855f7;
+      font-weight: 600;
+    }
+
+    /* ── Print Styles ──────────────────────────────────────── */
+    @media print {
+      .action-bar { display: none !important; }
+      body { background: #fff; }
+      .resume-wrap { margin: 0; padding: 0; max-width: 100%; }
+      .resume-paper { border-radius: 0; box-shadow: none; }
+      .resume-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .resume-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sb-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 680px) {
+      .action-bar { padding: 12px 20px; }
+      .action-bar-brand { font-size: 0.85rem; }
+      .resume-wrap { margin-top: 70px; padding: 0 12px; }
+      .resume-header { padding: 32px 24px 28px; }
+      .resume-name { font-size: 1.8rem; }
+      .resume-body { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .main-content { padding: 24px 20px; }
+      .resume-footer { flex-direction: column; gap: 8px; padding: 16px 24px; text-align: center; }
+      .skills-grid-mc { grid-template-columns: 1fr; }
+      .header-contacts { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <div class="action-bar-brand">&lt;<span>VA</span>/&gt; Resume</div>
+    <div class="action-bar-btns">
+      <a href="/" class="btn-action btn-back">← Back to Portfolio</a>
+      <button class="btn-action btn-download" onclick="window.print()">
+        ⬇ Download / Print PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="resume-wrap">
+    <div class="resume-paper">
+
+      <!-- ═══ HEADER ══════════════════════════════════════════ -->
+      <div class="resume-header">
+        <div class="header-content">
+          <div class="resume-name">Vikram Adhithan</div>
+          <div class="resume-title">Pre-Final Year CSE Student &nbsp;|&nbsp; Frontend Developer &nbsp;|&nbsp; Python</div>
+          <div class="resume-tagline">
+            Looking for Internship &amp; Entry-Level Roles &nbsp;·&nbsp;
+            Basic knowledge of Python, Java, HTML, CSS, SQL
+          </div>
+
+          <div class="header-contacts">
+            <div class="hc-item">
+              <div class="hc-icon">✉</div>
+              <a href="mailto:vikramadhithan12@gmail.com" style="color:rgba(255,255,255,0.75)">vikramadhithan12@gmail.com</a>
+            </div>
+            <div class="hc-item">
+              <div class="hc-icon">in</div>
+              <a href="https://www.linkedin.com/in/vikram-adhithan-3092422a6" target="_blank" style="color:rgba(255,255,255,0.75)">
+                linkedin.com/in/vikram-adhithan
+              </a>
+            </div>
+            <div class="hc-item">
+              <div class="hc-icon">📍</div>
+              <span>Krishnagiri, Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ BODY ════════════════════════════════════════════ -->
+      <div class="resume-body">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+
+          <!-- Top Skills -->
+          <div class="sb-section">
+            <div class="sb-title">Top Skills</div>
+
+            <div class="sb-skill-item">
+              <div class="sb-skill-name">
+                <span>Frontend Dev</span>
+                <span class="sb-skill-pct">75%</span>
+              </div>
+              <div class="sb-bar"><div class="sb-bar-fill" style="width:75%"></div></div>
+            </div>
+
+            <div class="sb-skill-item">
+              <div class="sb-skill-name">
+                <span>Python</span>
+                <span class="sb-skill-pct">70%</span>
+              </div>
+              <div class="sb-bar"><div class="sb-bar-fill" style="width:70%"></div></div>
+            </div>
+
+            <div class="sb-skill-item">
+              <div class="sb-skill-name">
+                <span>HTML / CSS</span>
+                <span class="sb-skill-pct">80%</span>
+              </div>
+              <div class="sb-bar"><div class="sb-bar-fill" style="width:80%"></div></div>
+            </div>
+
+            <div class="sb-skill-item">
+              <div class="sb-skill-name">
+                <span>JavaScript</span>
+                <span class="sb-skill-pct">65%</span>
+              </div>
+              <div class="sb-bar"><div class="sb-bar-fill" style="width:65%"></div></div>
+            </div>
+
+            <div class="sb-skill-item">
+              <div class="sb-skill-name">
+                <span>SQL</span>
+                <span class="sb-skill-pct">60%</span>
+              </div>
+              <div class="sb-bar"><div class="sb-bar-fill" style="width:60%"></div></div>
+            </div>
+
+            <div class="sb-skill-item">
+              <div class="sb-skill-name">
+                <span>Java (Basics)</span>
+                <span class="sb-skill-pct">55%</span>
+              </div>
+              <div class="sb-bar"><div class="sb-bar-fill" style="width:55%"></div></div>
+            </div>
+          </div>
+
+          <!-- Specialisations -->
+          <div class="sb-section">
+            <div class="sb-title">Specialisations</div>
+            <span class="sb-tag">Full-Stack Dev</span>
+            <span class="sb-tag">OOP</span>
+            <span class="sb-tag">Team Work</span>
+            <span class="sb-tag">Data Structures</span>
+            <span class="sb-tag">Problem Solving</span>
+            <span class="sb-tag">Gen AI</span>
+          </div>
+
+          <!-- Certifications -->
+          <div class="sb-section">
+            <div class="sb-title">Certifications</div>
+
+            <div class="cert-item">
+              <div class="cert-dot"></div>
+              <div class="cert-name">Mastercard — Cybersecurity Job Simulation</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-dot"></div>
+              <div class="cert-name">Gemini in Google Slides</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-dot"></div>
+              <div class="cert-name">Getting Started with Generative AI</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-dot"></div>
+              <div class="cert-name">Machine Learning with Python: Foundations</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-dot"></div>
+              <div class="cert-name">Database Foundations: Data Structures</div>
+            </div>
+          </div>
+
+        </div><!-- /sidebar -->
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+          <!-- Summary -->
+          <div class="mc-section">
+            <div class="mc-title">Summary</div>
+            <p class="summary-text">
+              I am a Computer Science and Engineering student with a strong interest in Frontend Development
+              and Python programming. I enjoy building clean, user-friendly interfaces and continuously
+              improving my problem-solving skills through hands-on learning.
+            </p>
+            <br />
+            <p class="summary-text">
+              Currently, I am focusing on strengthening my fundamentals in HTML, CSS, JavaScript, and
+              Python, while working on small projects to apply what I learn in real-world scenarios.
+              I am passionate about technology, curious about how things work, and committed to growing
+              as a developer step by step.
+            </p>
+            <br />
+            <p class="summary-text">
+              I am actively looking for internship or entry-level opportunities where I can learn from
+              experienced professionals, contribute meaningfully to a team, and gain practical industry exposure.
+            </p>
+          </div>
+
+          <!-- Skills Developing -->
+          <div class="mc-section">
+            <div class="mc-title">Skills I Am Developing</div>
+            <div class="dev-list">
+              <div class="dev-item">
+                <div class="dev-check">✓</div>
+                <span>Frontend Development — HTML, CSS, JavaScript, Responsive Design</span>
+              </div>
+              <div class="dev-item">
+                <div class="dev-check">✓</div>
+                <span>Python Programming — scripting, automation, basic data manipulation</span>
+              </div>
+              <div class="dev-item">
+                <div class="dev-check">✓</div>
+                <span>Basic Data Structures — arrays, linked lists, stacks, queues</span>
+              </div>
+              <div class="dev-item">
+                <div class="dev-check">✓</div>
+                <span>Problem Solving — logical thinking, algorithm design, debugging</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="mc-section">
+            <div class="mc-title">Education</div>
+
+            <div class="edu-item">
+              <div class="edu-header">
+                <div class="edu-school">Podhigai College of Engineering and Technology</div>
+                <span class="edu-date">Ongoing</span>
+              </div>
+              <div class="edu-degree">Bachelor of Engineering — BE, Computer Science &amp; Engineering</div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-header">
+                <div class="edu-school">Naan Mudhalvan</div>
+                <span class="edu-date">July 2023</span>
+              </div>
+              <div class="edu-degree">Bachelor of Engineering — BE, Computer Science</div>
+            </div>
+          </div>
+
+          <!-- Tech Stack -->
+          <div class="mc-section">
+            <div class="mc-title">Technologies &amp; Tools</div>
+            <div class="skills-grid-mc">
+              <div class="skill-pill"><div class="skill-pill-dot"></div> HTML5 / CSS3</div>
+              <div class="skill-pill"><div class="skill-pill-dot"></div> JavaScript (ES6)</div>
+              <div class="skill-pill"><div class="skill-pill-dot"></div> Python 3</div>
+              <div class="skill-pill"><div class="skill-pill-dot"></div> Java (Basics)</div>
+              <div class="skill-pill"><div class="skill-pill-dot"></div> SQL / MySQL</div>
+              <div class="skill-pill"><div class="skill-pill-dot"></div> Git &amp; GitHub</div>
+              <div class="skill-pill"><div class="skill-pill-dot"></div> Generative AI Tools</div>
+              <div class="skill-pill"><div class="skill-pill-dot"></div> VS Code</div>
+            </div>
+          </div>
+
+        </div><!-- /main-content -->
+      </div><!-- /resume-body -->
+
+      <!-- ═══ FOOTER ═══════════════════════════════════════════ -->
+      <div class="resume-footer">
+        <div class="rf-text">vikramadhithan12@gmail.com &nbsp;·&nbsp; Krishnagiri, Tamil Nadu, India</div>
+        <div class="rf-badge">Open to Internship &amp; Entry-Level Roles</div>
+      </div>
+
+    </div><!-- /resume-paper -->
+  </div><!-- /resume-wrap -->
+
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vikram Adhithan — Full-Stack Developer & Computer Science and Engineering student building resilient, calm, and meaningful digital experiences." />
+  <meta name="keywords" content="Vikram Adhithan, Full-Stack Developer, Frontend Developer, Python, React, Angular, Cybersecurity, Portfolio" />
+  <meta name="author" content="Vikram Adhithan" />
+  <meta name="theme-color" content="#E8EFEC" />
+  <meta property="og:title" content="Vikram Adhithan — Full-Stack Developer" />
+  <meta property="og:description" content="Interactive developer portfolio featuring projects in full-stack development, frontend craft, and cybersecurity." />
+  <meta property="og:type" content="website" />
+  <title>Vikram Adhithan — Full-Stack Developer</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Typography: Instrument Serif (Display), Manrope (Headings), DM Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Design System & Layout Styles -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Subtle Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+  </div>
+
+  <!-- Subtle Two-Part Fine-Pointer Cursor (center dot + spring ring; keeps native pointer) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Whisper-soft tactile atmospheric grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ═══ MINIMAL NAVIGATION ══════════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Vikram Adhithan Home">
+        <span>Vikram Adhithan</span><span class="nav-brand__dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+          title="Toggle theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="5"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+            <line x1="2" y1="12" x2="5" y2="12"/>
+            <line x1="19" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        <li><a href="#about" class="mobile-drawer__link">About <span>01</span></a></li>
+        <li><a href="#skills" class="mobile-drawer__link">Skills <span>02</span></a></li>
+        <li><a href="#projects" class="mobile-drawer__link">Projects <span>03</span></a></li>
+        <li><a href="#experience" class="mobile-drawer__link">Experience <span>04</span></a></li>
+        <li><a href="#contact" class="mobile-drawer__link">Contact <span>05</span></a></li>
+      </ul>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <p>Krishnagiri, Tamil Nadu, India</p>
+      <div class="mobile-drawer__socials">
+        <a href="https://github.com/VIKRAMADHITHAN1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/vikram-adhithan-3092422a6" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:vikramadhithan12@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ═══ HERO SECTION — INTERACTIVE LIQUID WATER ENVIRONMENT ════════════ -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <!-- WebGL Liquid Water Surface + Synchronized Droplet/Splash Layer -->
+      <div class="hero__water-stage" aria-hidden="true">
+        <div class="hero__water-fallback">
+          <div class="fallback-wave fallback-wave--1"></div>
+          <div class="fallback-wave fallback-wave--2"></div>
+        </div>
+        <canvas class="hero__water-canvas" id="waterCanvas"></canvas>
+        <canvas class="hero__droplet-canvas" id="dropletCanvas"></canvas>
+      </div>
+
+      <!-- Balanced Mist Scrim for Guaranteed Editorial Contrast -->
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__inner" id="heroInner">
+        <div class="hero__meta-top hero-anim hero-anim--d1">
+          <div class="availability-pill">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>Full-Stack Developer <em>*</em> Open to roles</span>
+          </div>
+          <span class="hero__interact-hint">Move or tap to ripple the water</span>
+        </div>
+
+        <div class="hero__center">
+          <h1 class="hero__name">
+            <span class="hero__name-line hero__name-line--first">
+              <span class="hero-anim hero-anim--d2">VIKRAM</span>
+            </span>
+            <span class="hero__name-line hero__name-line--last">
+              <span class="hero-anim hero-anim--d3">Adhithan</span>
+            </span>
+          </h1>
+
+          <div class="hero__bottom-grid hero-anim hero-anim--d4">
+            <div>
+              <p class="hero__role-label">Full-Stack Developer</p>
+              <p class="hero__statement">
+                Computer Science &amp; Engineering student designing calm, resilient, and meaningful digital experiences across the web and security tooling.
+              </p>
+            </div>
+            <div class="hero__actions">
+              <a href="#projects" class="btn btn--primary magnetic">
+                <span>Explore Work</span>
+                <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn--ghost magnetic">
+                <span>Contact Me</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      <div class="hero__foot hero-anim hero-anim--d5">
+          <span>Krishnagiri, Tamil Nadu <em>*</em> India</span>
+          <a href="#about" class="scroll-cue" aria-label="Scroll down to About section">
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+            <span>{ Scroll to explore }</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 01 / ABOUT ══════════════════════════════════════════════════════ -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <header class="section-header reveal">
+          <div>
+            <span class="section-index">01 / About</span>
+            <h2 class="section-title" id="aboutTitle">Quiet craft,<br /><em>thoughtful</em> code.</h2>
+          </div>
+          <p class="section-lead">
+            Bridging clean frontend architecture, practical backend engineering, and foundational cybersecurity curiosity.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-editorial reveal">
+            <blockquote class="about-quote">
+              I believe good software feels <em>effortless</em> to use and dependable beneath the surface.
+            </blockquote>
+            <div class="about-monogram">
+              <div class="monogram-mark" aria-hidden="true">VA</div>
+              <div class="monogram-caption">
+                <strong>Vikram Adhithan</strong>
+                <span>Pre-Final Year CSE Student · Full-Stack Developer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-prose reveal" style="--delay: 110ms">
+            <p class="about-prose__lead">
+              I am a Computer Science and Engineering student at Podhigai College of Engineering and Technology focused on full-stack web development and security-minded software.
+            </p>
+            <p>
+              My work spans responsive interfaces in React and Angular, backend services built with Python, FastAPI, Node.js, and Express, and hands-on exploration in network monitoring and threat detection tools such as Suricata and Zeek.
+            </p>
+            <p>
+              Whether structuring a component library, writing API endpoints, or designing a security workflow, I care deeply about clarity, maintainability, and learning from real-world engineering challenges alongside experienced teams.
+            </p>
+
+            <dl class="about-facts">
+              <div class="fact-row">
+                <dt class="fact-label">Education</dt>
+                <dd class="fact-value">B.E. Computer Science &amp; Engineering, Podhigai College of Engineering and Technology (Ongoing)</dd>
+              </div>
+              <div class="fact-row">
+                <dt class="fact-label">Experience</dt>
+                <dd class="fact-value">Frontend Development Intern, TVK Techs</dd>
+              </div>
+              <div class="fact-row">
+                <dt class="fact-label">Program</dt>
+                <dd class="fact-value">Naan Mudhalvan — B.E. Computer Science (July 2023)</dd>
+              </div>
+              <div class="fact-row">
+                <dt class="fact-label">Location</dt>
+                <dd class="fact-value">Krishnagiri, Tamil Nadu, India</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 02 / SKILLS ═════════════════════════════════════════════════════ -->
+    <section class="section section--alt" id="skills" aria-labelledby="skillsTitle">
+      <div class="container">
+        <header class="section-header reveal">
+          <div>
+            <span class="section-index">02 / Capabilities</span>
+            <h2 class="section-title" id="skillsTitle">Tools of the<br /><em>practice.</em></h2>
+          </div>
+          <p class="section-lead">
+            A balanced full-stack and security toolkit grounded in practical project work and continuous learning.
+          </p>
+        </header>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <div class="skill-group__head">
+              <h3 class="skill-group__title">Frontend</h3>
+              <span class="skill-group__count">06</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">Angular</span>
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal" style="--delay: 80ms">
+            <div class="skill-group__head">
+              <h3 class="skill-group__title">Backend</h3>
+              <span class="skill-group__count">05</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">FastAPI</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal" style="--delay: 140ms">
+            <div class="skill-group__head">
+              <h3 class="skill-group__title">Databases</h3>
+              <span class="skill-group__count">02</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">MongoDB</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal" style="--delay: 200ms">
+            <div class="skill-group__head">
+              <h3 class="skill-group__title">Tools &amp; Infrastructure</h3>
+              <span class="skill-group__count">05</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">Linux</span>
+              <span class="skill-tag">Suricata</span>
+              <span class="skill-tag">Zeek</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-ticker reveal" aria-hidden="true">
+          <div class="skill-ticker__track">
+            <span class="skill-ticker__item">React</span>
+            <span class="skill-ticker__item">TypeScript</span>
+            <span class="skill-ticker__item">Angular</span>
+            <span class="skill-ticker__item">Python</span>
+            <span class="skill-ticker__item">FastAPI</span>
+            <span class="skill-ticker__item">Node.js</span>
+            <span class="skill-ticker__item">MongoDB</span>
+            <span class="skill-ticker__item">Docker</span>
+            <span class="skill-ticker__item">Suricata</span>
+            <span class="skill-ticker__item">Zeek</span>
+            <span class="skill-ticker__item">React</span>
+            <span class="skill-ticker__item">TypeScript</span>
+            <span class="skill-ticker__item">Angular</span>
+            <span class="skill-ticker__item">Python</span>
+            <span class="skill-ticker__item">FastAPI</span>
+            <span class="skill-ticker__item">Node.js</span>
+            <span class="skill-ticker__item">MongoDB</span>
+            <span class="skill-ticker__item">Docker</span>
+            <span class="skill-ticker__item">Suricata</span>
+            <span class="skill-ticker__item">Zeek</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 03 / PROJECTS ═══════════════════════════════════════════════════ -->
+    <section class="section" id="projects" aria-labelledby="projectsTitle">
+      <div class="container">
+        <header class="section-header reveal">
+          <div>
+            <span class="section-index">03 / Selected Work</span>
+            <h2 class="section-title" id="projectsTitle">Featured<br /><em>projects.</em></h2>
+          </div>
+          <p class="section-lead">
+            Six projects spanning cybersecurity mesh tooling, browser protection, interactive frontend craft, and full-stack web applications. Select any project to inspect its details.
+          </p>
+        </header>
+
+        <div class="project-filters reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="cybersecurity" aria-pressed="false">Cybersecurity</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
+        </div>
+
+        <div class="projects-grid reveal" id="projectsGrid" aria-live="polite">
+          <!-- Populated cleanly from verified data in js/projects.js -->
+        </div>
+
+        <div class="projects-footer-cta reveal">
+          <a href="https://github.com/VIKRAMADHITHAN1" target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic">
+            <span>View GitHub Profile</span>
+            <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 04 / EXPERIENCE & EDUCATION ═════════════════════════════════════ -->
+    <section class="section section--alt" id="experience" aria-labelledby="experienceTitle">
+      <div class="container">
+        <header class="section-header reveal">
+          <div>
+            <span class="section-index">04 / Journey</span>
+            <h2 class="section-title" id="experienceTitle">Experience &amp;<br /><em>education.</em></h2>
+          </div>
+          <p class="section-lead">
+            Practical frontend internship experience paired with ongoing undergraduate study in Computer Science and Engineering.
+          </p>
+        </header>
+
+        <div class="ledger">
+          <article class="journey-row reveal">
+            <div class="journey-period">Internship</div>
+            <div>
+              <h3 class="journey-role">Frontend Development Intern</h3>
+              <p class="journey-org">TVK Techs</p>
+              <p class="journey-desc">
+                Developed a React-based fast-food ordering application inspired by major quick-service restaurant experiences, focusing on responsive UI implementation and frontend workflow structure.
+              </p>
+            </div>
+            <span class="journey-badge">Experience</span>
+          </article>
+
+          <article class="journey-row reveal" style="--delay: 80ms">
+            <div class="journey-period">Ongoing</div>
+            <div>
+              <h3 class="journey-role">B.E. Computer Science &amp; Engineering</h3>
+              <p class="journey-org">Podhigai College of Engineering and Technology</p>
+              <p class="journey-desc">
+                Pre-final year undergraduate building a strong foundation in programming, data structures, algorithms, web technologies, databases, and cybersecurity fundamentals.
+              </p>
+            </div>
+            <span class="journey-badge">Education</span>
+          </article>
+
+          <article class="journey-row reveal" style="--delay: 140ms">
+            <div class="journey-period">July 2023</div>
+            <div>
+              <h3 class="journey-role">B.E. Computer Science Training</h3>
+              <p class="journey-org">Naan Mudhalvan Program</p>
+              <p class="journey-desc">
+                Completed professional training program in Computer Science covering frontend fundamentals (HTML, CSS, JavaScript) and structured Python programming.
+              </p>
+            </div>
+            <span class="journey-badge">Program</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 05 / CERTIFICATIONS ═════════════════════════════════════════════ -->
+    <section class="section" id="certifications" aria-labelledby="certsTitle">
+      <div class="container">
+        <header class="section-header reveal">
+          <div>
+            <span class="section-index">05 / Credentials</span>
+            <h2 class="section-title" id="certsTitle">Documented<br /><em>certifications.</em></h2>
+          </div>
+          <p class="section-lead">
+            Simulations and technical courses documented in my portfolio across cybersecurity, AI, machine learning, and databases.
+          </p>
+        </header>
+
+        <div class="certs-grid reveal">
+          <article class="cert-row">
+            <div class="cert-top">
+              <span class="cert-domain">Cybersecurity</span>
+              <span class="cert-year">2023 — Present</span>
+            </div>
+            <div>
+              <h3 class="cert-title">Cybersecurity Job Simulation</h3>
+              <p class="cert-issuer">Mastercard</p>
+            </div>
+          </article>
+
+          <article class="cert-row">
+            <div class="cert-top">
+              <span class="cert-domain">Artificial Intelligence</span>
+              <span class="cert-year">2023 — Present</span>
+            </div>
+            <div>
+              <h3 class="cert-title">Generative AI</h3>
+              <p class="cert-issuer">Google</p>
+            </div>
+          </article>
+
+          <article class="cert-row">
+            <div class="cert-top">
+              <span class="cert-domain">Machine Learning</span>
+              <span class="cert-year">2023 — Present</span>
+            </div>
+            <div>
+              <h3 class="cert-title">Python Machine Learning</h3>
+              <p class="cert-issuer">Coursera / Technical Coursework</p>
+            </div>
+          </article>
+
+          <article class="cert-row">
+            <div class="cert-top">
+              <span class="cert-domain">Databases</span>
+              <span class="cert-year">2023 — Present</span>
+            </div>
+            <div>
+              <h3 class="cert-title">Database Foundations</h3>
+              <p class="cert-issuer">SQL &amp; Database Coursework</p>
+            </div>
+          </article>
+        </div>
+        <p class="cert-note reveal">
+          Credential verification links are not currently stored in this portfolio repository and can be shared on request.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ 06 / CONTACT ════════════════════════════════════════════════════ -->
+    <section class="section section--alt" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="reveal">
+            <span class="section-index">06 / Contact</span>
+            <h2 class="contact-display" id="contactTitle">Let’s build something <em>lasting</em> together.</h2>
+            <p class="contact-intro">
+              Open to internship opportunities, full-stack roles, and thoughtful collaborations. Feel free to reach out directly by email or connect on LinkedIn and GitHub.
+            </p>
+
+            <div class="contact-links">
+              <div class="contact-link-row">
+                <a href="mailto:vikramadhithan12@gmail.com" class="contact-link-row__meta">
+                  <span class="contact-link-row__label">Email</span>
+                  <span class="contact-link-row__value">vikramadhithan12@gmail.com</span>
+                </a>
+                <div class="contact-link-row__actions">
+                  <button type="button" class="copy-btn" id="copyEmailBtn" data-email="vikramadhithan12@gmail.com" aria-label="Copy email address">
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <a href="https://www.linkedin.com/in/vikram-adhithan-3092422a6" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+                <div class="contact-link-row__meta">
+                  <span class="contact-link-row__label">LinkedIn</span>
+                  <span class="contact-link-row__value">linkedin.com/in/vikram-adhithan-3092422a6</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </a>
+
+              <a href="https://github.com/VIKRAMADHITHAN1" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+                <div class="contact-link-row__meta">
+                  <span class="contact-link-row__label">GitHub</span>
+                  <span class="contact-link-row__value">github.com/VIKRAMADHITHAN1</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-panel reveal" style="--delay: 120ms">
+            <h3 class="contact-panel__title">Send a note</h3>
+            <p class="contact-panel__sub">Validates locally and opens your email client with a pre-filled draft.</p>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="contactName">Name</label>
+                  <input type="text" id="contactName" name="name" placeholder="Your name" autocomplete="name" required />
+                  <span class="field-error" id="nameError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="contactEmail">Email</label>
+                  <input type="email" id="contactEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+                  <span class="field-error" id="emailError" role="alert"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" name="subject" placeholder="Internship / Collaboration / Hello" />
+              </div>
+              <div class="field">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about what you’re building or looking for..." required></textarea>
+                <span class="field-error" id="messageError" role="alert"></span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full magnetic">
+                <span>Compose Email Draft</span>
+                <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ FOOTER ══════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-brand__name">Vikram Adhithan</a>
+          <p class="footer-brand__tag">Full-Stack Developer · Krishnagiri, Tamil Nadu, India</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Vikram Adhithan. Nordic Mist &amp; Teal Edition.</p>
+        <a href="#hero" class="back-to-top">
+          <span>Back to top</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"/>
+            <polyline points="5 12 12 5 19 12"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ PROJECT DETAIL MODAL SHEET ══════════════════════════════════════ -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (deferred in clean order — zero heavy libraries required) -->
+  <script src="js/projects.js" defer></script>
+  <script src="js/water.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

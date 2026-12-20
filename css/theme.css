@@ -1,0 +1,310 @@
+/* ==========================================================================
+   VIKRAM ADHITHAN — NORDIC MIST & TEAL DESIGN SYSTEM
+   Tokens, Dual Theme (Light & Dark), Fluid Typography, Accessibility
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand Palette — Nordic Mist & Teal */
+  --mist: #e8efec;
+  --sage: #b8cec8;
+  --teal: #287f78;
+  --forest: #173b3a;
+  --muted-stone: #899994;
+  --warm-white: #f7f8f5;
+
+  /* Semantic Surfaces (Light Theme — Default) */
+  --bg: #e8efec;
+  --bg-elevated: #f7f8f5;
+  --bg-soft: #dde6e2;
+  --bg-tinted: rgba(184, 206, 200, 0.28);
+  --bg-glass: rgba(247, 248, 245, 0.72);
+  --bg-nav-scrolled: rgba(232, 239, 236, 0.84);
+
+  /* Semantic Ink */
+  --ink: #173b3a;
+  --ink-strong: #0e2827;
+  --ink-secondary: #415956;
+  --ink-muted: #5d706c;
+  --ink-subtle: #71847f;
+  --ink-on-accent: #f7f8f5;
+
+  /* Accent */
+  --accent: #287f78;
+  --accent-hover: #1e6660;
+  --accent-soft: rgba(40, 127, 120, 0.12);
+  --accent-border: rgba(40, 127, 120, 0.34);
+
+  /* Lines & Borders */
+  --line: rgba(23, 59, 58, 0.13);
+  --line-strong: rgba(23, 59, 58, 0.24);
+  --line-soft: rgba(23, 59, 58, 0.08);
+
+  /* Status */
+  --live-dot: #287f78;
+  --status-bg: rgba(40, 127, 120, 0.1);
+  --status-ink: #1b605a;
+  --warn-bg: rgba(164, 122, 62, 0.12);
+  --warn-ink: #7a5724;
+  --error: #b4433f;
+
+  /* Shadows — restrained, organic, never neon */
+  --shadow-xs: 0 2px 10px rgba(23, 59, 58, 0.05);
+  --shadow-sm: 0 10px 30px rgba(23, 59, 58, 0.07);
+  --shadow-md: 0 24px 60px rgba(23, 59, 58, 0.11);
+  --shadow-lg: 0 36px 90px rgba(23, 59, 58, 0.16);
+
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Hero Readability Scrim — crisp center typography, vivid water at edges */
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(232, 239, 236, 0.36) 0%,
+    rgba(232, 239, 236, 0.14) 48%,
+    rgba(232, 239, 236, 0.56) 86%,
+    #e8efec 100%
+  );
+  --hero-radial: radial-gradient(
+    ellipse 72% 62% at 50% 48%,
+    rgba(247, 248, 245, 0.52) 0%,
+    rgba(232, 239, 236, 0.16) 62%,
+    transparent 100%
+  );
+
+  /* Water Fallback Gradient */
+  --water-fallback-bg:
+    radial-gradient(ellipse 80% 60% at 24% 30%, rgba(184, 206, 200, 0.85), transparent 60%),
+    radial-gradient(ellipse 70% 65% at 78% 62%, rgba(40, 127, 120, 0.34), transparent 62%),
+    linear-gradient(160deg, #dde7e3 0%, #c6dad5 52%, #e8efec 100%);
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(5.5rem, 11vw, 9.5rem);
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 220ms;
+  --t-base: 380ms;
+  --t-theme: 520ms;
+}
+
+/* ==========================================================================
+   DARK THEME — DEEP NORDIC FJORD
+   Deep forest grounds, muted teal highlights, crisp off-white typography
+   ========================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1817;
+  --bg-elevated: #102322;
+  --bg-soft: #142a28;
+  --bg-tinted: rgba(40, 127, 120, 0.14);
+  --bg-glass: rgba(16, 35, 34, 0.72);
+  --bg-nav-scrolled: rgba(11, 24, 23, 0.84);
+
+  --ink: #ecf1ee;
+  --ink-strong: #f7f8f5;
+  --ink-secondary: #b4c7c2;
+  --ink-muted: #8ea59f;
+  --ink-subtle: #6f8882;
+  --ink-on-accent: #091716;
+
+  --accent: #68b4ac;
+  --accent-hover: #86cbc3;
+  --accent-soft: rgba(104, 180, 172, 0.13);
+  --accent-border: rgba(104, 180, 172, 0.38);
+
+  --line: rgba(184, 206, 200, 0.13);
+  --line-strong: rgba(184, 206, 200, 0.25);
+  --line-soft: rgba(184, 206, 200, 0.07);
+
+  --live-dot: #68b4ac;
+  --status-bg: rgba(104, 180, 172, 0.14);
+  --status-ink: #8fd0c8;
+  --warn-bg: rgba(212, 171, 108, 0.14);
+  --warn-ink: #e0bf87;
+  --error: #e07b76;
+
+  --shadow-xs: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --shadow-sm: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 28px 68px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 40px 100px rgba(0, 0, 0, 0.48);
+
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(11, 24, 23, 0.44) 0%,
+    rgba(11, 24, 23, 0.18) 46%,
+    rgba(11, 24, 23, 0.62) 86%,
+    #0b1817 100%
+  );
+  --hero-radial: radial-gradient(
+    ellipse 76% 68% at 50% 48%,
+    rgba(11, 24, 23, 0.36) 0%,
+    rgba(11, 24, 23, 0.08) 65%,
+    transparent 100%
+  );
+
+  --water-fallback-bg:
+    radial-gradient(ellipse 80% 60% at 24% 30%, rgba(40, 127, 120, 0.42), transparent 60%),
+    radial-gradient(ellipse 70% 65% at 78% 62%, rgba(104, 180, 172, 0.18), transparent 62%),
+    linear-gradient(160deg, #0d201f 0%, #133230 52%, #0b1817 100%);
+}
+
+/* Smooth theme cross-fade (only toggled briefly during switch) */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .navbar,
+html.theme-transitioning .project-card,
+html.theme-transitioning .skill-group,
+html.theme-transitioning .journey-row,
+html.theme-transitioning .cert-row,
+html.theme-transitioning .contact-panel,
+html.theme-transitioning .modal-sheet,
+html.theme-transitioning .mobile-drawer,
+html.theme-transitioning .btn {
+  transition:
+    background-color var(--t-theme) var(--ease-out),
+    color var(--t-theme) var(--ease-out),
+    border-color var(--t-theme) var(--ease-out),
+    box-shadow var(--t-theme) var(--ease-out) !important;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body.modal-open,
+body.drawer-open {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg-elevated);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top var(--t-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
