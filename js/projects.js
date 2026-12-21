@@ -13,8 +13,8 @@ window.PORTFOLIO_DATA = {
       subtitle: 'Self-Healing Network Security Mesh',
       category: 'Cybersecurity',
       filterKey: 'cybersecurity',
-      status: 'In Progress',
-      statusType: 'progress',
+      status: 'Live',
+      statusType: 'Live',
       featured: true,
       context: 'Cybersecurity & Systems Architecture',
       summary:
@@ -22,9 +22,9 @@ window.PORTFOLIO_DATA = {
       details:
         'NETSHADOW brings together network sensor analysis and modern web telemetry to detect suspicious activity across connected endpoints and coordinate timely response actions.',
       technologies: ['React', 'FastAPI', 'Python', 'Suricata', 'Zeek', 'SQLite'],
-      githubUrl: '',
-      liveUrl: '',
-      availabilityNote: 'Repository & live demo links are not yet published.',
+      githubUrl: 'https://github.com/VIKRAMADHITHAN1/NETSHADOW',
+      liveUrl: 'https://netshadow.vercel.app/',
+      availabilityNote: 'Explore the source code or visit the live deployment.',
       artwork: `
         <svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract network security mesh topology diagram">
           <rect width="800" height="500" fill="var(--bg-soft)"/>

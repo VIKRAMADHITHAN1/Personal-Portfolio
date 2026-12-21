@@ -14,6 +14,7 @@
   /* ─── Icon Helpers (Crisp inline SVGs — zero external CDN dependency) ──── */
   const ICONS = {
     arrowUpRight: `<svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`,
+    flip: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><polyline points="3 21 3 16 8 16"/></svg>`,
     github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>`,
     external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
   };
@@ -160,15 +161,38 @@
     });
   }
 
-  /* ─── 5. Subtle Two-Part Fine-Pointer Cursor (Dot + Spring Ring) ───────── */
+  /* ─── 5. Idle-Sleeping Fine-Pointer Cursor (Dot + Spring Ring) ─────────── */
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
+  const INTERACTIVE_SEL = 'a, button, .project-slot, .skill-tag, .contact-link-row, input, textarea';
+
   if (cursorRing && finePointer.matches && !reducedMotion.matches) {
     let cx = -100;
     let cy = -100;
     let tx = -100;
     let ty = -100;
     let visible = false;
+    let cursorRaf = null;
+    let isHovering = false;
+
+    function tickCursor() {
+      const dx = tx - cx;
+      const dy = ty - cy;
+      cx += dx * 0.2;
+      cy += dy * 0.2;
+      cursorRing.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+
+      // Sleep automatically once converged — zero idle CPU/battery usage
+      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      } else {
+        cursorRaf = null;
+      }
+    }
+
+    function wakeCursor() {
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(tickCursor);
+    }
 
     document.addEventListener('pointermove', (e) => {
       tx = e.clientX;
@@ -183,6 +207,7 @@
         cursorRing.classList.add('is-visible');
         if (cursorDot) cursorDot.classList.add('is-visible');
       }
+      wakeCursor();
     }, { passive: true });
 
     document.addEventListener('pointerleave', () => {
@@ -194,25 +219,37 @@
     document.addEventListener('pointerdown', () => cursorRing.classList.add('is-down'), { passive: true });
     document.addEventListener('pointerup', () => cursorRing.classList.remove('is-down'), { passive: true });
 
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest('a, button, .project-card, .skill-tag, .contact-link-row, input, textarea')) {
-        cursorRing.classList.add('is-hover');
+    document.addEventListener('pointerover', (e) => {
+      const hit = Boolean(e.target.closest(INTERACTIVE_SEL));
+      if (hit !== isHovering) {
+        isHovering = hit;
+        cursorRing.classList.toggle('is-hover', hit);
       }
-    });
+    }, { passive: true });
+  }
 
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest('a, button, .project-card, .skill-tag, .contact-link-row, input, textarea')) {
-        cursorRing.classList.remove('is-hover');
+  /* ─── 5b. Subtle Pointer Depth Parallax on Hero Typography (Desktop Only) ─ */
+  const heroCenter = hero ? hero.querySelector('.hero__center') : null;
+  if (hero && heroCenter && finePointer.matches && !reducedMotion.matches) {
+    let depthRaf = null;
+    let depthX = 0;
+    let depthY = 0;
+
+    hero.addEventListener('pointermove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      depthX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * -10;
+      depthY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * -8;
+      if (!depthRaf) {
+        depthRaf = requestAnimationFrame(() => {
+          heroCenter.style.transform = `translate3d(${depthX.toFixed(2)}px, ${depthY.toFixed(2)}px, 0)`;
+          depthRaf = null;
+        });
       }
-    });
+    }, { passive: true });
 
-    function tickCursor() {
-      cx += (tx - cx) * 0.18;
-      cy += (ty - cy) * 0.18;
-      cursorRing.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(tickCursor);
-    }
-    requestAnimationFrame(tickCursor);
+    hero.addEventListener('pointerleave', () => {
+      heroCenter.style.transform = '';
+    }, { passive: true });
   }
 
   /* ─── 6. Restrained Magnetic Buttons ───────────────────────────────────── */
@@ -230,7 +267,7 @@
     });
   }
 
-  /* ─── 7. Scroll Reveal Observer ────────────────────────────────────────── */
+  /* ─── 7. Scroll Reveal & Offscreen Ticker Pause ────────────────────────── */
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const revealObs = new IntersectionObserver((entries) => {
@@ -245,6 +282,15 @@
     revealEls.forEach((el) => revealObs.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Pause CSS ticker marquee whenever scrolled out of view
+  const skillTicker = document.querySelector('.skill-ticker');
+  if (skillTicker && 'IntersectionObserver' in window) {
+    const tickerObs = new IntersectionObserver((entries) => {
+      skillTicker.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+    }, { threshold: 0.01 });
+    tickerObs.observe(skillTicker);
   }
 
   /* ─── 8. Projects Showcase, Filtering & Detail Modal ───────────────────── */
@@ -271,33 +317,89 @@
     `;
 
     return `
-      <article class="project-card ${isFeatured ? 'project-card--featured' : ''}" data-project-id="${escapeHtml(project.id)}">
-        <div class="project-visual">
-          ${project.artwork}
-          <span class="project-visual__index">${escapeHtml(project.index)}</span>
-        </div>
-        <div class="project-body">
-          <div>
-            <div class="project-meta">
-              <span class="project-category">${escapeHtml(project.category)}</span>
-              <span class="project-status ${statusClass}">${escapeHtml(project.status)}</span>
+      <article
+        class="project-slot ${isFeatured ? 'project-slot--featured' : ''}"
+        data-project-id="${escapeHtml(project.id)}"
+        tabindex="0"
+        role="group"
+        aria-label="${escapeHtml(project.title)} project card — press Enter or Space to flip"
+        aria-expanded="false"
+      >
+        <div class="project-tilt">
+          <div class="project-flipper">
+            <!-- FRONT FACE: Visual preview, title, category & interactive cue -->
+            <div class="project-face project-face--front">
+              <div class="project-visual">
+                ${project.artwork}
+                <span class="project-visual__index">${escapeHtml(project.index)}</span>
+              </div>
+              <div class="project-front-body">
+                <div>
+                  <div class="project-meta">
+                    <span class="project-category">${escapeHtml(project.category)}</span>
+                    <span class="project-status ${statusClass}">${escapeHtml(project.status)}</span>
+                  </div>
+                  <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                  <p class="project-subtitle-front">${escapeHtml(project.subtitle)}</p>
+                </div>
+                <span class="flip-hint" aria-hidden="true">
+                  ${ICONS.flip}
+                  <span class="flip-hint__hover">Hover to explore</span>
+                  <span class="flip-hint__touch">Tap to flip</span>
+                </span>
+              </div>
             </div>
-            <h3 class="project-title">${escapeHtml(project.title)}</h3>
-            <p class="project-desc">${escapeHtml(project.summary)}</p>
-            <div class="project-stack">${stackHtml}</div>
-          </div>
-          <div class="project-foot">
-            <button type="button" class="project-inspect-btn" data-open-project="${escapeHtml(project.id)}">
-              <span>View Details</span>
-              ${ICONS.arrowUpRight}
-            </button>
-            <div class="project-ext-links">
-              ${linksHtml}
+
+            <!-- BACK FACE: Description, role, stack & verified links -->
+            <div class="project-face project-face--back">
+              <div>
+                <div class="project-meta">
+                  <span class="project-category">${escapeHtml(project.category)} · ${escapeHtml(project.index)}</span>
+                  <span class="project-status ${statusClass}">${escapeHtml(project.status)}</span>
+                </div>
+                <h3 class="project-back-title">${escapeHtml(project.title)}</h3>
+                <p class="project-desc">${escapeHtml(project.summary)}</p>
+              </div>
+              <div>
+                <div class="project-role-block">
+                  <div class="project-back-label">Role &amp; Focus</div>
+                  <p class="project-role-value">${escapeHtml(project.context)}</p>
+                </div>
+                <div class="project-role-block">
+                  <div class="project-back-label">Technologies</div>
+                  <div class="project-stack">${stackHtml}</div>
+                </div>
+              </div>
+              <div class="project-back-foot">
+                <div class="project-back-actions">
+                  <button type="button" class="project-inspect-btn" data-open-project="${escapeHtml(project.id)}">
+                    <span>Full Details</span>
+                    ${ICONS.arrowUpRight}
+                  </button>
+                  <button type="button" class="flip-back-btn" data-flip-back aria-label="Flip ${escapeHtml(project.title)} card back">
+                    ${ICONS.flip}
+                    <span>Flip back</span>
+                  </button>
+                </div>
+                <div class="project-ext-links">
+                  ${linksHtml}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </article>
     `;
+  }
+
+  function setCardFlipped(slot, flipped) {
+    slot.classList.toggle('is-flipped', flipped);
+    slot.classList.toggle('force-front', !flipped);
+    slot.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+    if (flipped) {
+      const tilt = slot.querySelector('.project-tilt');
+      if (tilt) tilt.style.transform = '';
+    }
   }
 
   function renderProjects(filter = 'all') {
@@ -308,21 +410,77 @@
 
     projectsGrid.innerHTML = list.map((p, idx) => renderProjectCard(p, idx)).join('');
 
+    // Open full case-study modal without interfering with flip state
     projectsGrid.querySelectorAll('[data-open-project]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         lastFocusedTrigger = e.currentTarget;
         openProjectModal(btn.getAttribute('data-open-project'));
       });
     });
 
-    // Clicking the card visual or title also opens the sheet cleanly
-    projectsGrid.querySelectorAll('.project-card').forEach((card) => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('a, button')) return;
-        const id = card.getAttribute('data-project-id');
-        lastFocusedTrigger = card.querySelector('[data-open-project]');
-        openProjectModal(id);
+    // Explicit flip-back buttons on back face
+    projectsGrid.querySelectorAll('[data-flip-back]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const slot = btn.closest('.project-slot');
+        if (slot) setCardFlipped(slot, false);
       });
+    });
+
+    // Tap / click & keyboard 3D flip (never intercepts external links or buttons)
+    projectsGrid.querySelectorAll('.project-slot').forEach((slot) => {
+      slot.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        const currentlyShowingBack = slot.classList.contains('is-flipped') ||
+          (finePointer.matches && slot.matches(':hover') && !slot.classList.contains('force-front'));
+        setCardFlipped(slot, !currentlyShowingBack);
+      });
+
+      slot.addEventListener('keydown', (e) => {
+        if (e.target !== slot) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const next = !slot.classList.contains('is-flipped');
+          setCardFlipped(slot, next);
+        }
+      });
+
+      // Clear explicit unflip guard once cursor leaves card on desktop
+      slot.addEventListener('pointerleave', () => {
+        slot.classList.remove('force-front');
+      }, { passive: true });
+
+      // Selective subtle 3D tilt (fine-pointer desktop only, disabled when flipped/reduced-motion)
+      if (finePointer.matches && !reducedMotion.matches) {
+        const tiltEl = slot.querySelector('.project-tilt');
+        if (tiltEl) {
+          let tiltRaf = null;
+          let rx = 0;
+          let ry = 0;
+
+          slot.addEventListener('pointermove', (e) => {
+            if (slot.classList.contains('is-flipped')) return;
+            const rect = slot.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+            const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+            rx = py * -3.5;
+            ry = px * 3.5;
+            if (!tiltRaf) {
+              tiltRaf = requestAnimationFrame(() => {
+                if (!slot.classList.contains('is-flipped')) {
+                  tiltEl.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+                }
+                tiltRaf = null;
+              });
+            }
+          }, { passive: true });
+
+          slot.addEventListener('pointerleave', () => {
+            tiltEl.style.transform = '';
+          }, { passive: true });
+        }
+      }
     });
   }
 
@@ -421,8 +579,15 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (modal && modal.classList.contains('open')) closeProjectModal();
-      if (mobileDrawer && mobileDrawer.classList.contains('open')) setDrawerOpen(false);
+      if (modal && modal.classList.contains('open')) {
+        closeProjectModal();
+      } else if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+        setDrawerOpen(false);
+      } else {
+        document.querySelectorAll('.project-slot.is-flipped').forEach((slot) => {
+          setCardFlipped(slot, false);
+        });
+      }
     }
   });
 
